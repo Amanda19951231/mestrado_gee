@@ -1,0 +1,298 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+
+class TiposCaminhoesAnalisesSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        DB::table('tipos_caminhoes_analises')->insert([
+            [
+                'id_veiculo' => '1',
+                'fator_emissao_defra_tkm' => 0.853530,
+                'fator_consumo_litro_tkm' => 0.339674,
+                'oleo_diesel_co2' => 0.884172,
+                'oleo_diesel_ch4' => 0.000047,
+                'oleo_diesel_n2o' => 0.000047,
+                'biodiesel_co2' => 0.825748,
+                'biodiesel_ch4' => 0.000113,
+                'biodiesel_n2o' => 0.000007,
+                'fator_emissao_defra_km' => 0.153560,
+                'fator_consumo_litro_km' => 0.061111,
+                'carga_media_t' => 0.179912
+            ],
+            [
+                'id_veiculo' => '2',
+                'fator_emissao_defra_tkm' => 0.611530,
+                'fator_consumo_litro_tkm' => 0.243367,
+                'oleo_diesel_co2' => 0.633484,
+                'oleo_diesel_ch4' => 0.000034,
+                'oleo_diesel_n2o' => 0.000034,
+                'biodiesel_co2' => 0.591625,
+                'biodiesel_ch4' => 0.000081,
+                'biodiesel_n2o' => 0.000005,
+                'fator_emissao_defra_km' => 0.188320,
+                'fator_consumo_litro_km' => 0.074945,
+                'carga_media_t' => 0.307949
+            ],
+            [
+                'id_veiculo' => '3',
+                'fator_emissao_defra_tkm' => 0.613630,
+                'fator_consumo_litro_tkm' => 0.244203,
+                'oleo_diesel_co2' => 0.635660,
+                'oleo_diesel_ch4' => 0.000034,
+                'oleo_diesel_n2o' => 0.000034,
+                'biodiesel_co2' => 0.593657,
+                'biodiesel_ch4' => 0.000081,
+                'biodiesel_n2o' => 0.000005,
+                'fator_emissao_defra_km' => 0.273650,
+                'fator_consumo_litro_km' => 0.108903,
+                'carga_media_t' => 0.445953
+            ],
+            [
+                'id_veiculo' => '4',
+                'fator_emissao_defra_tkm' => 0.616430,
+                'fator_consumo_litro_tkm' => 0.245317,
+                'oleo_diesel_co2' => 0.638560,
+                'oleo_diesel_ch4' => 0.000034,
+                'oleo_diesel_n2o' => 0.000034,
+                'biodiesel_co2' => 0.596366,
+                'biodiesel_ch4' => 0.000081,
+                'biodiesel_n2o' => 0.000005,
+                'fator_emissao_defra_km' => 0.250230,
+                'fator_consumo_litro_km' => 0.099583,
+                'carga_media_t' => 0.405934
+            ],
+            [
+                'id_veiculo' => '5',
+                'fator_emissao_defra_tkm' => 0.505460,
+                'fator_consumo_litro_tkm' => 0.201115,
+                'oleo_diesel_co2' => 0.523606,
+                'oleo_diesel_ch4' => 0.000028,
+                'oleo_diesel_n2o' => 0.000028,
+                'biodiesel_co2' => 0.489008,
+                'biodiesel_ch4' => 0.000067,
+                'biodiesel_n2o' => 0.000004,
+                'fator_emissao_defra_km' => 0.485620,
+                'fator_consumo_litro_km' => 0.193259,
+                'carga_media_t' => 0.960749
+            ],
+            [
+                'id_veiculo' => '6',
+                'fator_emissao_defra_tkm' => 0.382330,
+                'fator_consumo_litro_tkm' => 0.152154,
+                'oleo_diesel_co2' => 0.396056,
+                'oleo_diesel_ch4' => 0.000021,
+                'oleo_diesel_n2o' => 0.000021,
+                'biodiesel_co2' => 0.369885,
+                'biodiesel_ch4' => 0.000050,
+                'biodiesel_n2o' => 0.000003,
+                'fator_emissao_defra_km' => 0.594950,
+                'fator_consumo_litro_km' => 0.236769,
+                'carga_media_t' => 1.556116
+            ],
+            [
+                'id_veiculo' => '7',
+                'fator_emissao_defra_tkm' => 0.153980,
+                'fator_consumo_litro_tkm' => 0.061278,
+                'oleo_diesel_co2' => 0.159508,
+                'oleo_diesel_ch4' => 0.000008,
+                'oleo_diesel_n2o' => 0.000008,
+                'biodiesel_co2' => 0.148968,
+                'biodiesel_ch4' => 0.000020,
+                'biodiesel_n2o' => 0.000001,
+                'fator_emissao_defra_km' => 0.976980,
+                'fator_consumo_litro_km' => 0.388803,
+                'carga_media_t' => 6.344850
+            ],
+            [
+                'id_veiculo' => '8',
+                'fator_emissao_defra_tkm' => 0.178530,
+                'fator_consumo_litro_tkm' => 0.071049,
+                'oleo_diesel_co2' => 0.184939,
+                'oleo_diesel_ch4' => 0.000010,
+                'oleo_diesel_n2o' => 0.000010,
+                'biodiesel_co2' => 0.172719,
+                'biodiesel_ch4' => 0.000024,
+                'biodiesel_n2o' => 0.000001,
+                'fator_emissao_defra_km' => 0.826570,
+                'fator_consumo_litro_km' => 0.328945,
+                'carga_media_t' => 4.629866
+            ],
+            [
+                'id_veiculo' => '9',
+                'fator_emissao_defra_tkm' => 0.113110,
+                'fator_consumo_litro_tkm' => 0.045014,
+                'oleo_diesel_co2' => 0.117171,
+                'oleo_diesel_ch4' => 0.000006,
+                'oleo_diesel_n2o' => 0.000006,
+                'biodiesel_co2' => 0.109428,
+                'biodiesel_ch4' => 0.000015,
+                'biodiesel_n2o' => 0.000001,
+                'fator_emissao_defra_km' => 0.766420,
+                'fator_consumo_litro_km' => 0.305008,
+                'carga_media_t' => 6.775882
+            ],
+            [
+                'id_veiculo' => '10',
+                'fator_emissao_defra_tkm' => 0.074470,
+                'fator_consumo_litro_tkm' => 0.029636,
+                'oleo_diesel_co2' => 0.077143,
+                'oleo_diesel_ch4' => 0.000004,
+                'oleo_diesel_n2o' => 0.000004,
+                'biodiesel_co2' => 0.072046,
+                'biodiesel_ch4' => 0.000010,
+                'biodiesel_n2o' => 0.000001,
+                'fator_emissao_defra_km' => 0.912470,
+                'fator_consumo_litro_km' => 0.363130,
+                'carga_media_t' => 12.252853
+            ],
+            [
+                'id_veiculo' => '11',
+                'fator_emissao_defra_tkm' => 0.075470,
+                'fator_consumo_litro_tkm' => 0.030034,
+                'oleo_diesel_co2' => 0.078179,
+                'oleo_diesel_ch4' => 0.000004,
+                'oleo_diesel_n2o' => 0.000004,
+                'biodiesel_co2' => 0.073013,
+                'biodiesel_ch4' => 0.000010,
+                'biodiesel_n2o' => 0.000001,
+                'fator_emissao_defra_km' => 0.905810,
+                'fator_consumo_litro_km' => 0.360480,
+                'carga_media_t' => 12.002253
+            ],
+            [
+                'id_veiculo' => '12',
+                'fator_emissao_defra_tkm' => 0.097520,
+                'fator_consumo_litro_tkm' => 0.038809,
+                'oleo_diesel_co2' => 0.101021,
+                'oleo_diesel_ch4' => 0.000005,
+                'oleo_diesel_n2o' => 0.000005,
+                'biodiesel_co2' => 0.094346,
+                'biodiesel_ch4' => 0.000013,
+                'biodiesel_n2o' => 0.000001,
+                'fator_emissao_defra_km' => 0.872960,
+                'fator_consumo_litro_km' => 0.347407,
+                'carga_media_t' => 8.951600
+            ],
+            [
+                'id_veiculo' => '13',
+                'fator_emissao_defra_tkm' => 0.601950,
+                'fator_consumo_litro_tkm' => 0.239554,
+                'oleo_diesel_co2' => 0.623560,
+                'oleo_diesel_ch4' => 0.000033,
+                'oleo_diesel_n2o' => 0.000033,
+                'biodiesel_co2' => 0.582357,
+                'biodiesel_ch4' => 0.000079,
+                'biodiesel_n2o' => 0.000005,
+                'fator_emissao_defra_km' => 0.580330,
+                'fator_consumo_litro_km' => 0.230950,
+                'carga_media_t' => 0.964083
+            ],
+            [
+                'id_veiculo' => '14',
+                'fator_emissao_defra_tkm' => 0.452870,
+                'fator_consumo_litro_tkm' => 0.180226,
+                'oleo_diesel_co2' => 0.469128,
+                'oleo_diesel_ch4' => 0.000025,
+                'oleo_diesel_n2o' => 0.000025,
+                'biodiesel_co2' => 0.438129,
+                'biodiesel_ch4' => 0.000060,
+                'biodiesel_n2o' => 0.000004,
+                'fator_emissao_defra_km' => 0.708500,
+                'fator_consumo_litro_km' => 0.281958,
+                'carga_media_t' => 1.564467
+            ],
+            [
+                'id_veiculo' => '15',
+                'fator_emissao_defra_tkm' => 0.183300,
+                'fator_consumo_litro_tkm' => 0.072947,
+                'oleo_diesel_co2' => 0.189881,
+                'oleo_diesel_ch4' => 0.000010,
+                'oleo_diesel_n2o' => 0.000010,
+                'biodiesel_co2' => 0.177334,
+                'biodiesel_ch4' => 0.000024,
+                'biodiesel_n2o' => 0.000001,
+                'fator_emissao_defra_km' => 1.163440,
+                'fator_consumo_litro_km' => 0.463007,
+                'carga_media_t' => 6.347190
+            ],
+            [
+                'id_veiculo' => '16',
+                'fator_emissao_defra_tkm' => 0.212540,
+                'fator_consumo_litro_tkm' => 0.084583,
+                'oleo_diesel_co2' => 0.220170,
+                'oleo_diesel_ch4' => 0.000012,
+                'oleo_diesel_n2o' => 0.000012,
+                'biodiesel_co2' => 0.205622,
+                'biodiesel_ch4' => 0.000028,
+                'biodiesel_n2o' => 0.000002,
+                'fator_emissao_defra_km' => 0.984350,
+                'fator_consumo_litro_km' => 0.391736,
+                'carga_media_t' => 4.631364
+            ],
+            [
+                'id_veiculo' => '17',
+                'fator_emissao_defra_tkm' => 0.130860,
+                'fator_consumo_litro_tkm' => 0.052078,
+                'oleo_diesel_co2' => 0.135558,
+                'oleo_diesel_ch4' => 0.000007,
+                'oleo_diesel_n2o' => 0.000007,
+                'biodiesel_co2' => 0.126601,
+                'biodiesel_ch4' => 0.000017,
+                'biodiesel_n2o' => 0.000001,
+                'fator_emissao_defra_km' => 0.886860,
+                'fator_consumo_litro_km' => 0.352938,
+                'carga_media_t' => 6.777166
+            ],
+            [
+                'id_veiculo' => '18',
+                'fator_emissao_defra_tkm' => 0.086170,
+                'fator_consumo_litro_tkm' => 0.034293,
+                'oleo_diesel_co2' => 0.089264,
+                'oleo_diesel_ch4' => 0.000005,
+                'oleo_diesel_n2o' => 0.000005,
+                'biodiesel_co2' => 0.0843365,
+                'biodiesel_ch4' => 0.000011,
+                'biodiesel_n2o' => 0.000001,
+                'fator_emissao_defra_km' => 1.055870,
+                'fator_consumo_litro_km' => 0.420198,
+                'carga_media_t' => 12.253336
+            ],
+            [
+                'id_veiculo' => '19',
+                'fator_emissao_defra_tkm' => 0.087320,
+                'fator_consumo_litro_tkm' => 0.034750,
+                'oleo_diesel_co2' => 0.090454,
+                'oleo_diesel_ch4' => 0.000005,
+                'oleo_diesel_n2o' => 0.000005,
+                'biodiesel_co2' => 0.084478,
+                'biodiesel_ch4' => 0.000012,
+                'biodiesel_n2o' => 0.000001,
+                'fator_emissao_defra_km' => 1.048170,
+                'fator_consumo_litro_km' => 0.417134,
+                'carga_media_t' => 12.003779
+            ],
+            [
+                'id_veiculo' => '20',
+                'fator_emissao_defra_tkm' => 0.114170,
+                'fator_consumo_litro_tkm' => 0.045436,
+                'oleo_diesel_co2' => 0.118269,
+                'oleo_diesel_ch4' => 0.000006,
+                'oleo_diesel_n2o' => 0.000006,
+                'biodiesel_co2' => 0.110454,
+                'biodiesel_ch4' => 0.000015,
+                'biodiesel_n2o' => 0.000001,
+                'fator_emissao_defra_km' => 1.022280,
+                'fator_consumo_litro_km' => 0.406831,
+                'carga_media_t' => 8.954016
+            ],
+        ]);
+    }
+}
