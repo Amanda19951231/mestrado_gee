@@ -107,12 +107,12 @@ function resetForm() {
 
             <div>
               <label>Distância (km)</label>
-              <input v-model="distancia" type="number" class="w-full border rounded px-3 py-2" />
+              <input v-model="distancia" type="text" class="w-full border rounded px-3 py-2" />
             </div>
 
             <div>
               <label>Carga (t)</label>
-              <input v-model="carga" type="number" class="w-full border rounded px-3 py-2" />
+              <input v-model.number="carga" type="number" step="0.01" min="0" class="w-full border rounded px-3 py-2" />
             </div>
 
             <div class="pt-4">

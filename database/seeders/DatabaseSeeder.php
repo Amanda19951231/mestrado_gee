@@ -18,6 +18,9 @@ class DatabaseSeeder extends Seeder
             TiposCaminhaoSeeder::class,
             TiposCaminhoesAnalisesSeeder::class,
             VariaveisEnergiasCombustiveisSeeder::class,
+            AvioesSeeder::class,
+            ListaCombustiveisSeeder::class,
+            VariaveisCombustaoEstacionariaSeeder::class,
             // adiciona outros seeders aqui conforme for criando:
             // EmpresasSeeder::class,
             // ProdutosSeeder::class,

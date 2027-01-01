@@ -155,6 +155,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
+
   <Head title="Variáveis Energias e Combustíveis" />
 
   <AuthenticatedLayout>
@@ -173,7 +174,7 @@ onBeforeUnmount(() => {
               </div>
 
               <Link :href="route('combustiveis.create')"
-                    class="inline-block px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700 shadow-sm">
+                class="inline-block px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700 shadow-sm">
                 Novo
               </Link>
             </div>
@@ -181,6 +182,48 @@ onBeforeUnmount(() => {
             <div class="mt-6 overflow-auto">
               <table ref="tableRef" class="min-w-full stripe hover" style="width:100%"></table>
             </div>
+          </div>
+
+          <div class="mt-6 space-y-4 text-sm text-gray-700 leading-relaxed">
+            <p>
+              Esta seção apresenta uma tabela detalhada dos principais parâmetros energéticos e combustíveis
+              utilizados no sistema, juntamente com seus respectivos valores mensais e médias anuais.
+            </p>
+
+            <p>
+              SISTEMA:
+            </p>
+
+            <p>
+              A tabela acima apresenta os fatores de emissão específicos para transporte rodoviário de cargas, 
+              diferenciando entre veículos leves e pesados. Esses fatores são utilizados para calcular as emissões de 
+              CO₂, CH₄ e N₂O associadas ao uso de combustíveis fósseis em veículos, contribuindo para inventários de emissões e relatórios ambientais.
+            </p>
+
+            <p>
+              Observação: cada ano deve ter dois registros distintos, um para "FE do SIN" e outro para "% biodiesel no diesel", 
+              senão pode ocorrer inconsistências nos cálculos.  
+            </p>
+
+            <p>
+              As informações exibidas são utilizadas como base para cálculos ambientais,
+              inventários de emissões e relatórios técnicos, garantindo consistência e
+              confiabilidade nas análises realizadas.
+            </p>
+
+            <p>
+              Utilizado em:
+            </p>
+
+            <p>
+              - ESCOPO 3 - Emissões indiretas de GEE (uso de produtos que contenham gases controlados pelo
+              Protocolo de Quioto) = TRANSPORTE UPSTREAM NA PARTE RODOVIÁRIA
+            </p>
+
+            <p>
+              - ESCOPO 3 - Emissões indiretas de GEE (uso de produtos que contenham gases controlados pelo
+              Protocolo de Quioto) = TRANSPORTE DOWNSTREAM NA PARTE RODOVIÁRIA
+            </p>
           </div>
         </div>
       </div>

@@ -67,7 +67,6 @@ class VariaveisEnergiasCombustiveisController extends Controller
                 'dados' => $validated
             ]);
 
-            
             return redirect()->route('combustiveis.index')->with('success', 'Registro cadastro com sucesso!');
         } catch (Exception $e) {
             Log::error('Erro ao cadastrar variável energética', [

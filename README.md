@@ -1,61 +1,128 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistema de Inventário de Gases de Efeito Estufa (GEE)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 1. Visão Geral
 
-## About Laravel
+Este repositório contém o **Sistema de Inventário de Gases de Efeito Estufa (GEE)**, desenvolvido com o objetivo de registrar, organizar e calcular emissões de GEE associadas às atividades da organização, seguindo a lógica dos **escopos do GHG Protocol**, com foco inicial no **Escopo 3**.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+O sistema visa apoiar processos de **gestão ambiental**, **relatórios de sustentabilidade**, **inventários corporativos de emissões** e análises técnicas para tomada de decisão.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 2. Objetivo do Sistema
 
-## Learning Laravel
+O sistema tem como principais objetivos:
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- Centralizar informações relacionadas às emissões de GEE
+- Padronizar o cálculo de emissões indiretas
+- Apoiar a elaboração de relatórios ambientais e de sustentabilidade
+- Fornecer base técnica para estratégias de mitigação e redução de emissões
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+---
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 3. Funcionalidades Implementadas
 
-## Laravel Sponsors
+Até o momento, o sistema contempla os seguintes itens do **Escopo 3**:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 3.1 Escopo 3 – Viagens de Trabalho (Aéreo)
 
-### Premium Partners
+- Cadastro de viagens aéreas corporativas  
+- Classificação por faixa de distância (curta, média e longa distância)  
+- Aplicação de fatores de emissão reconhecidos  
+- Cálculo das emissões em CO₂ equivalente (CO₂e)  
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### 3.2 Escopo 3 – Transporte Upstream e Downstream
 
-## Contributing
+- Registro de transporte **upstream** (fornecedores para a organização)  
+- Registro de transporte **downstream** (organização para clientes)  
+- Consideração de distância, tipo de transporte e fatores de emissão  
+- Estrutura preparada para consolidação e análise dos dados logísticos  
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## 4. Tecnologias Utilizadas
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- **Backend:** Laravel  
+- **Frontend / Build:** Vite  
+- **Linguagens:** PHP, JavaScript  
+- **Gerenciador de pacotes:** NPM  
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 5. Configuração do Ambiente
 
-## License
+### 5.1 Ajuste de IP e CORS
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Antes de executar o sistema, é necessário configurar o endereço de rede utilizado pelo Vite.
+
+Edite o arquivo:
+
+```
+vite.config.js
+```
+
+Altere a variável `HOST` para o IP da máquina onde a aplicação será executada.
+
+Exemplo:
+```js
+HOST=192.168.0.100
+```
+
+Em alguns ambientes, pode ser necessário **ajustar a porta configurada para CORS**, garantindo a comunicação correta entre o frontend (Vite) e o backend (Laravel).
+
+---
+
+### 5.2 Instalação das Dependências
+
+Execute o comando abaixo para instalar as dependências do frontend:
+
+```bash
+npm install
+```
+
+---
+
+### 5.3 Build do Frontend
+
+Após a configuração, gere o build do frontend:
+
+```bash
+npm run build
+```
+
+---
+
+### 5.4 Build do Backend
+
+Após a configuração do frontend, gere o banco de dados:
+
+```bash
+php artisan migrate
+php artisan db:seed
+
+```
+
+---
+
+### 5.5 Execução do Ambiente de Desenvolvimento
+
+O sistema deve ser executado com os serviços de frontend e backend ativos.
+
+#### Frontend (Vite)
+```bash
+npm run dev
+```
+
+#### Backend (Laravel)
+```bash
+php artisan serve --host=0.0.0.0 --port=8080
+```
+
+Essa configuração permite o acesso à aplicação a partir da rede local.
+
+---
+
+## 6. Considerações Finais
+
+O sistema encontra-se em fase de evolução, com possibilidade de ampliação para outros escopos, fontes de emissão e funcionalidades adicionais, conforme a necessidade do inventário corporativo de GEE.
+
+A arquitetura adotada permite manutenção, escalabilidade e adaptação a diferentes contextos organizacionais.

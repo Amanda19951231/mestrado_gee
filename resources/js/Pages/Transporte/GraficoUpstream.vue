@@ -51,8 +51,8 @@ const getWeekNumber = (date) => {
 // Função para gerar chave de agrupamento
 const getGroupKey = (dataISO, tipo) => {
   const [year, month, day] = dataISO.split('-');
-  
-  switch(tipo) {
+
+  switch (tipo) {
     case 'dia':
       return dataISO;
     case 'semana':
@@ -68,7 +68,7 @@ const getGroupKey = (dataISO, tipo) => {
 
 // Função para formatar label de exibição
 const formatGroupLabel = (key, tipo) => {
-  switch(tipo) {
+  switch (tipo) {
     case 'dia':
       const [y, m, d] = key.split('-');
       return `${d}/${m}/${y}`;
@@ -90,7 +90,7 @@ const fetchDados = async () => {
   const res = await axios.get('/upstream/dados');
 
   console.log('📦 Dados brutos recebidos:', res.data);
-  
+
   dadosUpstream.value = res.data.map((d, idx) => {
     const dataISO = d.data;
     const dataTimestamp = dateToTimestamp(dataISO);
@@ -132,19 +132,19 @@ const filterDados = () => {
 
   const excluded = [];
   const included = [];
-  
+
   const filtrados = dadosUpstream.value.filter(d => {
     const veiculoOk = selectedVeiculo.value ? d.nome_veiculo === selectedVeiculo.value : true;
-    
+
     const dataTimestamp = d.dataTimestamp;
     let dataOk = true;
     let motivoExclusao = '';
-    
+
     if (startTimestamp && dataTimestamp < startTimestamp) {
       dataOk = false;
       motivoExclusao = `Data ${d.dataISO} é ANTERIOR a ${dataInicial.value}`;
     }
-    
+
     if (endTimestamp && dataTimestamp > endTimestamp) {
       dataOk = false;
       motivoExclusao = `Data ${d.dataISO} é POSTERIOR a ${dataFinal.value}`;
@@ -168,7 +168,7 @@ const filterDados = () => {
         nome_veiculo: d.nome_veiculo
       });
     }
-    
+
     return passou;
   });
 
@@ -185,7 +185,7 @@ const filterDados = () => {
   console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
   console.log('📊 RESULTADO: Filtrados:', filtrados.length, 'de', dadosUpstream.value.length);
   console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n');
-  
+
   return filtrados;
 };
 
@@ -201,7 +201,7 @@ const groupAndSumData = (filtered) => {
 
   filtered.forEach(d => {
     const groupKey = getGroupKey(d.dataISO, agrupamento.value);
-    
+
     if (!grouped[groupKey]) {
       grouped[groupKey] = {
         groupKey,
@@ -215,12 +215,12 @@ const groupAndSumData = (filtered) => {
     calcFields.forEach(field => {
       grouped[groupKey][field] += Number(d[field]) || 0;
     });
-    
+
     grouped[groupKey].count++;
   });
 
   const result = Object.values(grouped);
-  
+
   console.log(`📦 Agrupado: ${filtered.length} registros → ${result.length} grupos`);
   console.table(result.map(r => ({
     periodo: r.label,
@@ -264,24 +264,24 @@ const initCharts = () => {
           fontWeight: 600
         }
       },
-      tooltip: { 
+      tooltip: {
         trigger: 'axis',
         formatter: (params) => {
           if (params.length === 0) return '';
           const p = params[0];
           const item = grouped[p.dataIndex];
-          
+
           // NOVO: Tooltip com veículo e valor
           let tooltip = `<div style="padding: 8px;">`;
           tooltip += `<strong style="font-size: 13px;">${p.axisValue}</strong><br/>`;
           tooltip += `<div style="margin-top: 6px;">`;
           tooltip += `🚗 <strong>Veículo:</strong> ${item.nome_veiculo}<br/>`;
           tooltip += `${p.marker} <strong>Valor:</strong> ${Number(p.value).toFixed(6)}<br/>`;
-          
+
           if (item?.count > 1) {
             tooltip += `<em style="color: #666; font-size: 11px; margin-top: 4px; display: block;">📊 ${item.count} registros somados</em>`;
           }
-          
+
           tooltip += `</div></div>`;
           return tooltip;
         }
@@ -289,8 +289,8 @@ const initCharts = () => {
       xAxis: {
         type: 'category',
         // NOVO: Apenas data no eixo X
-        data: grouped.map(d => agrupamento.value === 'dia' 
-          ? (d.dataDisplay || d.label) 
+        data: grouped.map(d => agrupamento.value === 'dia'
+          ? (d.dataDisplay || d.label)
           : d.label
         ),
         axisLabel: {
@@ -298,18 +298,18 @@ const initCharts = () => {
           fontSize: 11
         }
       },
-      yAxis: { 
+      yAxis: {
         type: 'value',
         axisLabel: {
-          formatter: (value) => value.toFixed(2)
+          formatter: (value) => `${value.toFixed(2)} t`
         }
       },
       series: [{
         name: field.replace('calc_', '').replace(/_/g, ' '),
         data: grouped.map(d => Number(d[field]) || 0),
         type: 'bar',
-        itemStyle: { 
-          color: '#3b82f6' 
+        itemStyle: {
+          color: '#3b82f6'
         },
         // NOVO: Valores dentro das barras
         label: {
@@ -330,7 +330,7 @@ const initCharts = () => {
           textBorderWidth: 2
         }
       }],
-      grid: { 
+      grid: {
         bottom: 100,
         left: 60,
         right: 30,
@@ -355,6 +355,7 @@ onMounted(async () => {
 </script>
 
 <template>
+
   <Head title="Análises de Upstream" />
   <AuthenticatedLayout>
     <template #header>
@@ -371,7 +372,8 @@ onMounted(async () => {
           <!-- Veículo -->
           <div>
             <label class="block text-sm font-medium mb-2">Veículo</label>
-            <select v-model="selectedVeiculo" class="w-full border border-gray-300 p-2 rounded focus:ring-2 focus:ring-blue-500">
+            <select v-model="selectedVeiculo"
+              class="w-full border border-gray-300 p-2 rounded focus:ring-2 focus:ring-blue-500">
               <option value="">Todos os veículos</option>
               <option v-for="v in veiculos" :key="v" :value="v">{{ v }}</option>
             </select>
@@ -380,21 +382,15 @@ onMounted(async () => {
           <!-- Data Inicial -->
           <div>
             <label class="block text-sm font-medium mb-2">Data Inicial</label>
-            <input 
-              type="date" 
-              v-model="dataInicial" 
-              class="w-full border border-gray-300 p-2 rounded focus:ring-2 focus:ring-blue-500" 
-            />
+            <input type="date" v-model="dataInicial"
+              class="w-full border border-gray-300 p-2 rounded focus:ring-2 focus:ring-blue-500" />
           </div>
 
           <!-- Data Final -->
           <div>
             <label class="block text-sm font-medium mb-2">Data Final</label>
-            <input 
-              type="date" 
-              v-model="dataFinal" 
-              class="w-full border border-gray-300 p-2 rounded focus:ring-2 focus:ring-blue-500" 
-            />
+            <input type="date" v-model="dataFinal"
+              class="w-full border border-gray-300 p-2 rounded focus:ring-2 focus:ring-blue-500" />
           </div>
 
           <!-- Agrupamento -->
@@ -404,7 +400,8 @@ onMounted(async () => {
                 📊 Agrupar por
               </span>
             </label>
-            <select v-model="agrupamento" class="w-full border border-gray-300 p-2 rounded focus:ring-2 focus:ring-blue-500">
+            <select v-model="agrupamento"
+              class="w-full border border-gray-300 p-2 rounded focus:ring-2 focus:ring-blue-500">
               <option value="dia">📅 Dia</option>
               <option value="semana">📆 Semana</option>
               <option value="mes">🗓️ Mês</option>
@@ -412,7 +409,7 @@ onMounted(async () => {
             </select>
           </div>
         </div>
-        
+
         <!-- Indicador de registros -->
         <div class="mt-4 p-3 bg-blue-50 border border-blue-200 rounded">
           <div class="flex items-center gap-2">
@@ -425,7 +422,7 @@ onMounted(async () => {
                 </span>
               </p>
               <p class="text-sm text-blue-700" v-if="dadosUpstream.length > 0">
-                Datas disponíveis: 
+                Datas disponíveis:
                 <span class="font-mono">
                   {{ dadosUpstream[0]?.dataDisplay }}
                   <span v-if="dadosUpstream.length > 1">
@@ -433,7 +430,8 @@ onMounted(async () => {
                   </span>
                 </span>
               </p>
-              <p class="text-sm text-red-600 font-medium mt-1" v-if="filterDados().length === 0 && (dataInicial || dataFinal)">
+              <p class="text-sm text-red-600 font-medium mt-1"
+                v-if="filterDados().length === 0 && (dataInicial || dataFinal)">
                 ⚠️ Nenhum registro encontrado no período selecionado. Verifique as datas!
               </p>
             </div>
